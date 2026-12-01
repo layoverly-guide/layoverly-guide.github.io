@@ -63,7 +63,7 @@ for g in data["guides"]:
         if chk < pub: errors.append(f"guides.json {s}: last_checked is before published")
         if (today - chk).days > 270: notes.append(f"NOTE: {s} last checked {chk}, over 9 months ago (due for refresh)")
     except Exception: errors.append(f"guides.json {s}: published/last_checked must be YYYY-MM-DD")
-    if not re.match(r"^.+ in 24–48 Hours: Itinerary, Airport Transfer & Costs \(\d{4}\) \| Layoverly$", h.title.strip()):
+    if not re.match(r"^.+ in 24–48 Hours: Itinerary, Layover Tips & Airport Transfer \(\d{4}\) \| Layoverly$", h.title.strip()):
         errors.append(f"guides/{s}.html: title doesn't follow the rulebook format")
     if h.desc is not None and len(h.desc) >= 160: errors.append(f"guides/{s}.html: meta description must be under 160 characters ({len(h.desc)})")
     if f'<link rel="canonical" href="{base}/guides/{s}.html">' not in html: errors.append(f"guides/{s}.html: missing or wrong canonical URL")
