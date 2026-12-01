@@ -1,8 +1,9 @@
 {
   "base_url": "https://layoverly-guide.github.io",
   "guides": [
+    {"city": "Paris", "slug": "paris", "region": "Europe", "published": "2026-12-01", "last_checked": "2026-12-01"},
     {"city": "Istanbul", "slug": "istanbul", "region": "Europe", "published": "2026-11-24", "last_checked": "2026-11-24"},
     {"city": "Athens", "slug": "athens", "region": "Europe", "published": "2026-11-22", "last_checked": "2026-11-22"}
   ],
-  "queue": ["Paris", "London", "Dubai", "Milan", "Munich", "Cairo", "Doha", "Prague", "Rome", "Bangkok", "Amsterdam", "Vienna", "Barcelona", "Kuala Lumpur", "Lisbon", "Budapest", "Abu Dhabi", "Delhi", "Warsaw"]
+  "queue": ["London", "Dubai", "Milan", "Munich", "Cairo", "Doha", "Prague", "Rome", "Bangkok", "Amsterdam", "Vienna", "Barcelona", "Kuala Lumpur", "Lisbon", "Budapest", "Abu Dhabi", "Delhi", "Warsaw"]
 }
