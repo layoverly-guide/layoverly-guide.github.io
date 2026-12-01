@@ -8,7 +8,7 @@ Twice-monthly test of whether a stranger can find the guides. Newest first. Each
 - Last 14 days (17–30 Nov): 0 clicks, 0 impressions, no queries or pages reported.
 - Previous 14 days: no data (the site went live on 22 Nov). Daily rows from 21–29 Nov are all 0.
 - Gmail: only the "Get started using Search Console" welcome email; no indexing or coverage alerts.
-- OpenSEO: the project has no Search Console property bound, so inspect_urls and its performance report returned "not_connected". Index status of each page is therefore unknown. Credits: 500 at start; one SERP check of 3 keywords (~15 credits).
+- OpenSEO: the project has no Search Console property bound, so inspect_urls and its performance report returned "not_connected". Index status of each page is therefore unknown. Credits: 500 at start, 15 used on one SERP check of 3 keywords, 485 left. IndexNow: 4 changed URLs submitted after the push.
 - The live site could not be fetched from the test environment (network allowlist), so pages were checked from the repository only. `check_site.py` passed.
 
 **Outsider searches (web search, not Google itself)**
