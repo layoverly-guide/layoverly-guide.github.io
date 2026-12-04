@@ -76,6 +76,7 @@ for g in data["guides"]:
             ld = json.loads(m.group(1)); art = [x for x in ld.get("@graph", []) if x.get("@type") == "Article"]
             if not art: errors.append(f"guides/{s}.html: JSON-LD has no Article")
             elif art[0].get("dateModified") != g["last_checked"]: errors.append(f"guides/{s}.html: JSON-LD dateModified should equal last_checked {g['last_checked']}")
+            elif (art[0].get("author") or {}).get("name") != "Layoverly": errors.append(f"guides/{s}.html: JSON-LD author must be the Layoverly organization, as in guides/athens.html")
         except ValueError: errors.append(f"guides/{s}.html: JSON-LD is not valid JSON")
     rm = re.search(r'<p class="related">(.*?)</p>', html, re.S)
     if len(slugs) > 1:
