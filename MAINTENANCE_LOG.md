@@ -2,6 +2,28 @@
 
 Notes from the weekly maintenance run, newest first. Publishing runs: read the latest entry before you start.
 
+## 2026-12-11
+
+**Checked**
+- `check_site.py`: passed at start.
+- Tuesday publishing run: done ("Add London guide", 2026-12-08). London was added to both card lists, the sitemap and guides.json, removed from the queue, and Athens, Istanbul and Paris now each have 3 related links.
+- GitHub Pages build status: still not available from the maintenance environment (API path blocked), skipped.
+- Guide review (Athens, Istanbul, Paris, London): same section order as the template, no empty sections, no personal or employer text, all referenced images exist. London cost table totals re-added and correct. Spot-checked London against official sources: TfL 2026 fares (Piccadilly £5.90, Elizabeth line £15.50, zone 1 £3.10/£3.00, caps frozen to March 2027) and Westminster Abbey (£32, 09:30–15:30) are right.
+
+**Fixed**
+- London: the bus fare rose from £1.75 to £1.85 on 1 November 2026 (TfL change reported by two separate sources). Page corrected; sitemap lastmod updated. "Last checked" left unchanged because this is a single correction, not a refresh.
+
+**Improved**
+- `check_site.py`: now fails if a guide's `region` isn't one of the six allowed regions, if any `<img>` or `og:image` points to a missing file, or if a JPEG still carries EXIF metadata (protects the no-GPS photo rule before city photos are added).
+- `CONTENT_GUIDE.md`: (1) related links: once a same-region guide exists, it replaces an other-region link on full related lines, so Middle East, Asia etc. guides link to each other instead of staying stuck on three European links; (2) any place name containing the blocked word other than the Doha airport must be reworded, never added to the checker; (3) new "Small corrections between refreshes" section: maintenance fixes don't change "Last checked", and announced future price changes are written as "rises to X on <date>".
+
+**Watch next week**
+- Next runs: Dubai (15 Dec, first Middle East guide), Milan (22 Dec; homepage reaches 6 cards), Munich (29 Dec; first homepage card trim, Athens drops off), Cairo (5 Jan, first guide with (2027) in its title), Doha (12 Jan: blocked-word rule, and Dubai's related line should swap a European link for Doha).
+- Paris: Eiffel Tower prices change 11 January 2027; the page already warns.
+- London: TfL Tube/rail fares normally rise in early March; the 2027 package should be announced in the next few months. The London Eye's January 2027 maintenance dates weren't published on 8 Dec; if still unknown in January, fine as written.
+- Queue: 17 cities (about 4 months). No guide near the 9-month refresh (first due August 2027).
+- Leftover remote branch `tmp-upload` can still be deleted from GitHub when convenient.
+
 ## 2026-12-04
 
 **Checked**

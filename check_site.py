@@ -86,6 +86,18 @@ for g in data["guides"]:
             if not rel_links: errors.append(f"guides/{s}.html: related block has no guide links")
             if s in rel_links: errors.append(f"guides/{s}.html: related block links to itself")
             if len(rel_links) > 3: errors.append(f"guides/{s}.html: related block has more than 3 links")
+REGIONS = ["Europe", "Middle East", "Asia", "Africa", "Americas", "Oceania"]
+for g in data["guides"]:
+    if g.get("region") not in REGIONS: errors.append(f"guides.json {g['slug']}: region must be one of {', '.join(REGIONS)}")
+# Images: every local <img src> and og:image must exist, and JPEGs must carry no EXIF/GPS metadata (rulebook: Photos).
+for p in pages:
+    rel = os.path.relpath(p, root); html = open(p, encoding="utf-8").read()
+    imgs = re.findall(r'<img[^>]+src="(/[^"]+)"', html) + [u[len(base):] for u in re.findall(r'property="og:image" content="([^"]+)"', html) if u.startswith(base)]
+    for src in imgs:
+        f = os.path.join(root, src.lstrip("/"))
+        if not os.path.exists(f): errors.append(f"{rel}: image {src} is missing"); continue
+        if f.lower().endswith((".jpg", ".jpeg")) and b"Exif\x00\x00" in open(f, "rb").read(65536):
+            errors.append(f"{rel}: image {src} still has EXIF metadata (strip it, see CONTENT_GUIDE.md Photos)")
 locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
 if len(locs) != len(set(locs)): errors.append("sitemap.xml has duplicate URLs")
 if len(data["queue"]) < 5: notes.append(f"NOTE: only {len(data['queue'])} cities left in the queue (next publishing run must add 10)")

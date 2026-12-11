@@ -26,6 +26,7 @@ This file is the single source of truth for every automated publishing run. Foll
 3. Create `guides/<slug>.html` (lowercase, hyphens) by copying the structure of `guides/athens.html` exactly: same header, sections, table styles and footer. Title format: `<City> in 24–48 Hours: Itinerary, Layover Tips & Airport Transfer (<year>) | Layoverly` (costs belong in the meta description). Name the layover section `<h2><City> layover: is it worth leaving the airport?</h2>`, the way travellers phrase the search. The meta description must be under 160 characters. The canonical URL is `<base_url>/guides/<slug>.html`. Put "Last checked <Month YYYY>" in the meta line. Keep the Open Graph tags, the JSON-LD block (Article + BreadcrumbList, with correct dates and URLs; `dateModified` = `last_checked`; `author` and `publisher` are always the Layoverly organization, never a person's name) and a "Quick answers" section of 4–6 real traveller questions with short, factual answers, exactly as in guides/athens.html.
    - Related guides: keep the `<!-- RELATED ... -->` comment and the `<p class="related">` line just above "Official sites". Link 1–3 other published guides: same `region` first (newest first), then the newest guides from other regions. Link text: `<City> in 24–48 hours`.
    - Then, for each guide in the same region that has fewer than 3 related links, add a link to the new guide to its related line (no other changes to that page, and don't change its `last_checked`).
+   - If a same-region guide already has 3 related links and at least one of them points to a guide in a *different* region, replace the last such other-region link with the new guide (same-region links are more useful to readers). Never remove a same-region link to make room. Example: Dubai (first Middle East guide) links three European guides; when Doha is published, Dubai's last European link is replaced by Doha.
    - Tables: at most 4 columns, so they fit on a phone.
    - Footer: copy it exactly from guides/athens.html, including "© 2026 Layoverly". 2026 is the year the site started, so it stays 2026 in later years; don't change it on any page.
 4. Add the card at the top of the card list in `guides/index.html`, directly below the GUIDE-CARDS comment.
@@ -34,6 +35,11 @@ This file is the single source of truth for every automated publishing run. Foll
 7. Add the entry to `guides` in `guides.json` (published = last_checked = today) and remove the city from `queue`.
 8. Run `python3 check_site.py`, fix anything it reports, and re-run it until it passes.
 9. Commit "Add <City> guide" and push to main.
+
+## Small corrections between refreshes
+The weekly maintenance run may fix a single fact that has changed (for example a fare rise). That is a correction, not a refresh: update the `lastmod` date in `sitemap.xml`, but don't change "Last checked", the title year, `last_checked` in `guides.json` or `dateModified`.
+
+When the research finds a price change already announced for a date in the next few months, give today's price and add the new price and its start date in a short line (for example "rises to £X on 1 March"), so the page stays right after the change.
 
 ## Refreshing a guide
 The year in a guide's title is the year it was last checked. Don't change titles just because a new calendar year starts; only a refresh updates it.
@@ -64,6 +70,7 @@ If the owner moves the site to a custom domain, change `base_url` in `guides.jso
 - Food labels must be honest: "Advertised halal", "Partly halal: ask", or "Not confirmed". Never call a place halal without a source.
 - No personal information about the site owner anywhere, and no mention of any airline employer. The checker enforces this.
   - Exception: Doha's airport is a public place name, so write it exactly as "Hamad International Airport" (code DOH). The checker allows only that exact phrase; never shorten it to the first word alone.
+  - Any *other* place name containing that word (a port, street, university, hospital or metro stop other than the airport) is not allowed by the checker. Describe it another way (for example "the university campus in Education City") or leave it out. Don't edit the checker's blocked-word list to get round this.
 - No affiliate links until the owner adds affiliate IDs to this file.
 - Keep pages useful on a phone: short paragraphs and tables.
 - Quality over volume: a thin or uncertain page is worse than no page. If you can't verify enough to make a useful guide for the chosen city, skip it (move it to the end of the queue) and do the next one.
