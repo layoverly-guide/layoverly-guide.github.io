@@ -8,7 +8,7 @@ Notes from the weekly maintenance run, newest first. Publishing runs: read the l
 - `check_site.py`: passed at start.
 - Tuesday publishing run: done ("Add London guide", 2026-12-08). London was added to both card lists, the sitemap and guides.json, removed from the queue, and Athens, Istanbul and Paris now each have 3 related links.
 - GitHub Pages build status: still not available from the maintenance environment (API path blocked), skipped.
-- Guide review (Athens, Istanbul, Paris, London): same section order as the template, no empty sections, no personal or employer text, all referenced images exist. London cost table totals re-added and correct. Spot-checked London against official sources: TfL 2026 fares (Piccadilly £5.90, Elizabeth line £15.50, zone 1 £3.10/£3.00, caps frozen to March 2027) and Westminster Abbey (£32, 09:30–15:30) are right.
+- Guide review (Athens, Istanbul, Paris, London): same section order as the template, no empty sections, no personal or employer text, all referenced images exist. London cost table totals add up correctly. Spot-checked London against official sources: TfL 2026 fares (Piccadilly £5.90, Elizabeth line £15.50, zone 1 £3.10/£3.00, caps frozen to March 2027) and Westminster Abbey (£32, 09:30–15:30) are right.
 
 **Fixed**
 - London: the bus fare rose from £1.75 to £1.85 on 1 November 2026 (TfL change reported by two separate sources). Page corrected; sitemap lastmod updated. "Last checked" left unchanged because this is a single correction, not a refresh.
