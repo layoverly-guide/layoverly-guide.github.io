@@ -31,7 +31,7 @@ This file is the single source of truth for every automated publishing run. Foll
    - Footer: copy it exactly from guides/athens.html, including "© 2026 Layoverly". 2026 is the year the site started, so it stays 2026 in later years; don't change it on any page.
 4. Add the card at the top of the card list in `guides/index.html`, directly below the GUIDE-CARDS comment.
 5. On `index.html` ("Latest guides"), add the new card as the **first** card. If there are now more than 6 cards, remove the **last** one. Never remove cards when there are 6 or fewer.
-6. Add the URL to `sitemap.xml` with today's date.
+6. Add the URL to `sitemap.xml` with today's date, and set the `lastmod` of the homepage (`/`) and the guides page (`/guides/`) to today too, because their card lists changed.
 7. Add the entry to `guides` in `guides.json` (published = last_checked = today) and remove the city from `queue`.
 8. Run `python3 check_site.py`, fix anything it reports, and re-run it until it passes.
 9. Commit "Add <City> guide" and push to main.
@@ -73,6 +73,7 @@ If the owner moves the site to a custom domain, change `base_url` in `guides.jso
   - Any *other* place name containing that word (a port, street, university, hospital or metro stop other than the airport) is not allowed by the checker. Describe it another way (for example "the university campus in Education City") or leave it out. Don't edit the checker's blocked-word list to get round this.
 - No affiliate links until the owner adds affiliate IDs to this file.
 - Keep pages useful on a phone: short paragraphs and tables.
+- Entry rules belong in the layover section, because "can I leave the airport?" is the question travellers ask first. For a Schengen-area city, copy the Entry/Exit System (EES) sentence from guides/athens.html and re-check the ETIAS status before publishing (as of December 2026 it has no start date). For other countries, name the official visa or travel-authorisation site (for example u.ae, gov.uk ETA).
 - Quality over volume: a thin or uncertain page is worse than no page. If you can't verify enough to make a useful guide for the chosen city, skip it (move it to the end of the queue) and do the next one.
 
 ## If something goes wrong
