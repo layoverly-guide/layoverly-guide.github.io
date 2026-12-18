@@ -68,6 +68,7 @@ for g in data["guides"]:
     if h.desc is not None and len(h.desc) >= 160: errors.append(f"guides/{s}.html: meta description must be under 160 characters ({len(h.desc)})")
     if f'<link rel="canonical" href="{base}/guides/{s}.html">' not in html: errors.append(f"guides/{s}.html: missing or wrong canonical URL")
     if "Last checked" not in html: errors.append(f"guides/{s}.html: missing 'Last checked <Month YYYY>' line")
+    if '<nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> › ' not in html: errors.append(f"guides/{s}.html: missing visible breadcrumb above the <h1> (copy it from guides/athens.html)")
     if "<h2>Quick answers</h2>" not in html: errors.append(f"guides/{s}.html: missing Quick answers section")
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     if not m: errors.append(f"guides/{s}.html: missing JSON-LD block")

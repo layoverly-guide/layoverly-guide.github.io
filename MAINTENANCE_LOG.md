@@ -2,6 +2,33 @@
 
 Notes from the weekly maintenance run, newest first. Publishing runs: read the latest entry before you start.
 
+## 2026-12-18
+
+**Checked**
+- `check_site.py`: passed at start.
+- Tuesday publishing run: done ("Add Dubai guide", 2026-12-15, first Middle East guide). Card added to both lists, sitemap and guides.json updated, Dubai removed from the queue. Its related line (London, Paris, Istanbul) follows the rulebook.
+- GitHub Pages build status: still not available from the maintenance environment (API path blocked), skipped.
+- Guide review (Athens, Istanbul, Paris, London, Dubai): same section order as the template, no empty sections, no personal or employer text, all 5 pages fit a 360 px phone. Dubai cost totals add up. Spot-checked Dubai: Museum of the Future closed for its revamp until early 2027 (The National, 15 Jul 2026) and Burj Al Arab closed for an 18-month restoration (Gulf News, The National): both right.
+- Read the 15 Dec discoverability entry: Google still has **no pages indexed**; owner actions (submit sitemap, request indexing in Search Console) are still open.
+
+**Fixed**
+- Dubai: stray punctuation in the prayer line ("Al Fahidi,.").
+- Athens: added a "Winter and holidays" box: Acropolis 08:00–17:00 until 31 March, closed 25 Dec and 1 Jan (one source also lists 26 Dec, so the page says check hhticket.gr); Acropolis Museum closed 25–26 Dec and 1 Jan, closes 15:00 on 24 and 31 Dec. Sources: athenstickets.org opening hours, grandpl.com (Nov 2026). The page had no holiday warning and Christmas is next week.
+- London: the official London Eye page says only that it closes "for annual maintenance throughout January", so the page no longer claims "about two weeks" and points to londoneye.com.
+- All three are small corrections: sitemap lastmod updated, "Last checked" unchanged.
+
+**Improved**
+- Visible breadcrumb ("Guides › City") above the h1 on all 5 guides, matching the BreadcrumbList JSON-LD (Google asks that structured data reflects visible content) and adding a crawlable link back to the guides page. Styled in `assets/style.css`. The checker now requires it, and the rulebook tells publishing runs to keep it.
+- Athens hero photo: `fetchpriority="high"` for a faster first paint on phones; the rulebook's photo pattern now says so.
+- `CONTENT_GUIDE.md`: the research step now names religious periods (Ramadan, Orthodox Easter) among things that change opening hours, ahead of Cairo (5 Jan) and Doha (12 Jan), whose 2-month window covers Ramadan (expected to start around 8 Feb 2027).
+
+**Watch next week**
+- Next runs: Milan (22 Dec; homepage reaches 6 cards), Munich (29 Dec; first homepage trim, Athens drops off the homepage), Cairo (5 Jan; Middle East, so it replaces Istanbul, the last other-region link, on Dubai's related line; first "(2027)" title), Doha (12 Jan; blocked-word rule, replaces Paris on Dubai's line).
+- London: TfL's 2027 fares are only "pencilled in" (about +4.2% in March, press reports Dec 2026); no fare amounts yet. Correct the page once TfL publishes them. London Eye January dates still unpublished.
+- Paris: Eiffel Tower prices change on 11 January 2027; the page already warns.
+- Queue: 16 cities (about 4 months). No guide near the 9-month refresh (first due August 2027).
+- Indexing: if the 1 Jan discoverability test still finds nothing in Google, the owner's Search Console steps are the blocker, not the pages.
+
 ## 2026-12-11
 
 **Checked**
