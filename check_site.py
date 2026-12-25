@@ -87,6 +87,17 @@ for g in data["guides"]:
             if not rel_links: errors.append(f"guides/{s}.html: related block has no guide links")
             if s in rel_links: errors.append(f"guides/{s}.html: related block links to itself")
             if len(rel_links) > 3: errors.append(f"guides/{s}.html: related block has more than 3 links")
+# Every guide that has a same-region peer must be linked from at least one other guide's related line (rulebook: Related guides, "Finally" step).
+inbound = {x: 0 for x in slugs}
+for g in data["guides"]:
+    f = os.path.join(root, "guides", g["slug"] + ".html")
+    if not os.path.exists(f): continue
+    rm = re.search(r'<p class="related">(.*?)</p>', open(f, encoding="utf-8").read(), re.S)
+    for t in set(re.findall(r'href="/guides/([a-z0-9-]+)\.html"', rm.group(1) if rm else "")):
+        if t in inbound and t != g["slug"]: inbound[t] += 1
+for g in data["guides"]:
+    peers = [x for x in data["guides"] if x["region"] == g["region"] and x["slug"] != g["slug"]]
+    if peers and inbound[g["slug"]] == 0: errors.append(f"guides/{g['slug']}.html: no other guide links to it; follow the 'Finally' step under Related guides in CONTENT_GUIDE.md")
 REGIONS = ["Europe", "Middle East", "Asia", "Africa", "Americas", "Oceania"]
 for g in data["guides"]:
     if g.get("region") not in REGIONS: errors.append(f"guides.json {g['slug']}: region must be one of {', '.join(REGIONS)}")

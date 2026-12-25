@@ -2,6 +2,32 @@
 
 Notes from the weekly maintenance run, newest first. Publishing runs: read the latest entry before you start.
 
+## 2026-12-25
+
+**Checked**
+- `check_site.py`: passed at start.
+- Tuesday publishing run: done ("Add Milan guide", 2026-12-22). Card added to both lists (homepage now 6 cards), sitemap and guides.json updated, Milan removed from the queue. Its related line (London, Paris, Istanbul) follows the rulebook; the other European guides were already full of same-region links, so none changed.
+- GitHub Pages build status: still not available from the maintenance environment (API path blocked), skipped.
+- Guide review (all 6): same section order as the template, no empty sections, no personal or employer text. Milan cost totals add up (≈ €80–100 budget, ≈ €355–400 comfortable).
+- Spot-checks: Last Supper €15 → €25 from 1 Jan 2027 confirmed (The Local, 17 Dec 2026; The Art Newspaper, 16 Dec 2026). Istanbul full Istanbulkart fare still 42 TL (in force since 16 Feb 2026, no new rise found), so the page's 42–46 TL is right. TfL 2027 fares still not set (Time Out, 17 Dec 2026: "nothing set in stone", about +4.2% expected in March).
+
+**Fixed**
+- Dubai: Museum of the Future now "due to reopen in spring 2027 (no date announced yet)"; it was "early 2027". Source: WAM / Gulf Today, 21 Dec 2026 (50% of works done, reopening "early spring 2027"). Small correction: sitemap lastmod only.
+- Internal links: no guide page linked to Milan, and with the current rule no older European guide would ever link to Munich, Prague, Rome etc. either (they are all full of same-region links). London's link to Athens (the oldest) is now Milan; Athens is still linked from Istanbul and Paris. Sitemap lastmod updated for London.
+
+**Improved**
+- `CONTENT_GUIDE.md`: (1) new "Finally" step under Related guides: if no guide links to the new guide, the most recently published same-region guide swaps its link to the earliest-published guide for the new one (Munich will replace Istanbul on Milan's line). (2) Dubai example corrected: Cairo (5 Jan) comes before Doha, so Cairo replaces Istanbul and Doha later replaces Paris. (3) Small corrections: after an announced change date passes, maintenance makes the new price the main one and removes holiday notes whose dates have passed.
+- `check_site.py`: fails if a guide that has a same-region peer is linked from no other guide (Dubai is exempt until Cairo exists). Tested: it catches the old Milan state and passes now.
+
+**Watch next week (1 Jan run)**
+- Milan: on or after 1 Jan, make the Last Supper €25 the main price (24-hour table, quick answer, cost table: comfortable sights become ≈ €81, total ≈ €365–400) and remove the Christmas lines; keep the 6 January metro note until it passes.
+- Athens: remove the 25 Dec / 1 Jan lines from the winter box after 1 Jan; keep the 08:00–17:00 winter hours until 31 March.
+- Next runs: Munich (29 Dec; first homepage trim, Athens card drops; Munich replaces Istanbul on Milan's line), Cairo (5 Jan; replaces Istanbul on Dubai's line; first "(2027)" title; Ramadan from about 8 Feb), Doha (12 Jan; blocked-word rule; replaces Paris on Dubai's line).
+- Rome (queue position 5, about 26 Jan): the Colosseum is reported to rise from €18 to €25 on 1 March 2027, not yet on the official site; the Rome run should check and use the "rises to" line if confirmed.
+- Istanbul: Turkish fares often rise early in the year; re-check the 42 TL fare in January.
+- London: 2027 fare amounts still unpublished; correct the page once TfL publishes them.
+- Queue: 15 cities (about 4 months). No guide near the 9-month refresh (first due August 2027).
+
 ## 2026-12-18
 
 **Checked**
